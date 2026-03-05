@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-pink: #FF71CE;
+  --color-neon-cyan: #01CDFE;
+  --color-neon-purple: #B967FF;
+  --color-neon-green: #05FFA1;
+  --color-neon-yellow: #FFF6B7;
+  --color-dark-bg: #1a0a2e;
+  --color-dark-surface: #251641;
+  --color-grid-line: #2d1b4e;
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: white;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glow-pink {
+  text-shadow: 0 0 10px var(--color-neon-pink), 0 0 20px var(--color-neon-pink), 0 0 40px var(--color-neon-pink);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 10px var(--color-neon-cyan), 0 0 20px var(--color-neon-cyan);
+}
+
+.glow-purple {
+  text-shadow: 0 0 10px var(--color-neon-purple), 0 0 20px var(--color-neon-purple);
+}
+
+.input-glow:focus {
+  box-shadow: 0 0 15px var(--color-neon-cyan), 0 0 30px var(--color-neon-purple);
+}
+
+.card-glow {
+  box-shadow: 0 0 20px rgba(185, 103, 255, 0.3);
+}
